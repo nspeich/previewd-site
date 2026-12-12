@@ -181,7 +181,6 @@ Aucune dépendance externe, aucun appel réseau.
   }
 
   bindTabs(".forge-tab");
-  bindTabs(".saas-tab");
   var contentTabs = bindTabs(".content-tab");
 
   // Les liens du menu pointent vers des panneaux masqués : on ouvre l'onglet

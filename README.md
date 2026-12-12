@@ -180,7 +180,7 @@ bouton reste « WhatsApp » : le numéro n'est présent que dans le lien et dans
 l'étiquette d'accessibilité, jamais affiché en clair.
 
 Les feuilles de style et les scripts sont appelés avec un paramètre de version
-(`css/style.css?v=20261114`) : sans lui, l'hébergeur sert l'ancien fichier
+(`css/style.css?v=20261115`) : sans lui, l'hébergeur sert l'ancien fichier
 pendant plusieurs heures après un déploiement et la page apparaît à moitié
 stylée. À incrémenter à chaque modification de `style.css`, `main.js`,
 `i18n.js` ou `paiement.js`.

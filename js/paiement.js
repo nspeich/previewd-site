@@ -23,7 +23,6 @@
   /* --- Offres : seuls les faits commerciaux vivent ici.  */
   /* Les montants qui font foi sont définis côté serveur (server/server.js). */
   var PLANS = {
-    hobby: { free: true },
     pro: { free: false },
   };
 
@@ -116,22 +115,10 @@
       if (!busy) payButton.textContent = t(base + "pay", "Payer par carte");
     }
 
-    function hobbyMailto() {
-      return (
-        "mailto:previewd@previewd.dev?subject=" +
-        encodeURIComponent(t("js.hobbySubject", "Activation du plan Hobby Previewd"))
-      );
-    }
-
     renderPlan();
     window.addEventListener("Previewd:lang", renderPlan);
 
     payButton.addEventListener("click", function () {
-      if (freePlan) {
-        window.location.href = hobbyMailto();
-        return;
-      }
-
       if (window.location.protocol === "file:") {
         showError(
           errorEl,

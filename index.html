@@ -9,7 +9,7 @@
   <meta property="og:title" content="Previewd — La prévisualisation qui demeure dans votre infrastructure" data-i18n-content="meta.ogTitle">
   <meta property="og:description" content="Un binaire statique, un hôte Linux, Docker et Traefik. Chaque demande de fusion dispose de son adresse, de son réseau isolé et d'une piste d'audit vérifiable." data-i18n-content="meta.ogDescription">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="css/style.css?v=20261114">
+  <link rel="stylesheet" href="css/style.css?v=20261115">
 </head>
 <body>
   <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
@@ -664,12 +664,7 @@
               </p>
             </header>
 
-            <div class="saas-tabs" role="tablist" aria-label="Formule d'abonnement" data-i18n-aria-label="pricing.saas.tabsLabel">
-              <button class="saas-tab" type="button" role="tab" aria-selected="false" aria-controls="saas-hobby" id="stab-hobby" data-i18n="plans.hobby.short">Hobby</button>
-              <button class="saas-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="saas-pro" id="stab-pro" data-i18n="plans.pro.short">Pro</button>
-            </div>
-
-            <div class="saas-panel is-active" role="tabpanel" id="saas-pro" aria-labelledby="stab-pro">
+            <div class="saas-panel is-active" id="saas-pro">
               <p class="pillar-price">
                 <span class="amount">20</span><span class="unit" data-i18n="price.symbol">€</span>
                 <span class="period" data-i18n="plans.pro.per">/ poste / mois</span>
@@ -684,23 +679,6 @@
               </ul>
               <a class="btn btn-primary btn-block" href="pages/paiement.html?plan=pro" data-i18n="plans.pro.cta">Choisir Pro</a>
               <p class="pillar-foot" data-i18n="plans.pro.foot">Paiement par carte · résiliable en un clic</p>
-            </div>
-
-            <div class="saas-panel" role="tabpanel" id="saas-hobby" aria-labelledby="stab-hobby" hidden>
-              <p class="pillar-price">
-                <span class="amount">0</span><span class="unit" data-i18n="price.symbol">€</span>
-                <span class="period" data-i18n="plans.per">/ mois</span>
-              </p>
-              <p class="saas-desc" data-i18n="plans.hobby.desc">Pour une première évaluation sur un projet réel, sans carte bancaire.</p>
-              <ul class="ticks">
-                <li data-i18n="plans.hobby.f1">Jusqu'à 3 environnements actifs</li>
-                <li data-i18n="plans.hobby.f2">TTL court : 24 heures</li>
-                <li data-i18n="plans.hobby.f3">Sous-domaine fourni</li>
-                <li data-i18n="plans.hobby.f4">Une personne, un projet</li>
-                <li data-i18n="plans.hobby.f5">Support communautaire</li>
-              </ul>
-              <a class="btn btn-ghost btn-block" href="pages/paiement.html?plan=hobby" data-i18n="plans.hobby.cta">Commencer gratuitement</a>
-              <p class="pillar-foot" data-i18n="plans.hobby.foot">Aucune carte demandée</p>
             </div>
 
           </article>
@@ -745,7 +723,6 @@
               <tr>
                 <th scope="col" data-i18n="table.colFeature">Fonctionnalité</th>
                 <th scope="col" data-i18n="table.colCommunity">Communauté</th>
-                <th scope="col" data-i18n="table.colHobby">Hobby</th>
                 <th scope="col" data-i18n="table.colPro">Pro</th>
                 <th scope="col" data-i18n="table.colEnterprise">Enterprise</th>
               </tr>
@@ -753,47 +730,47 @@
             <tbody>
               <tr>
                 <th scope="row" data-i18n="table.env">Environnements actifs</th>
-                <td data-i18n="table.unlimited">Illimités</td><td>3</td><td data-i18n="table.unlimited">Illimités</td><td data-i18n="table.unlimited">Illimités</td>
+                <td data-i18n="table.unlimited">Illimités</td><td data-i18n="table.unlimited">Illimités</td><td data-i18n="table.unlimited">Illimités</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.ttl">Durée de vie (TTL)</th>
-                <td data-i18n="table.configurable">Configurable</td><td data-i18n="table.h24">24 heures</td><td data-i18n="table.d7">7 jours</td><td data-i18n="table.configurable">Configurable</td>
+                <td data-i18n="table.configurable">Configurable</td><td data-i18n="table.d7">7 jours</td><td data-i18n="table.configurable">Configurable</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.domain">Domaines personnalisés</th>
-                <td class="yes" data-i18n="table.yes">Oui</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.sidecar">Sidecars compose</th>
-                <td class="yes" data-i18n="table.yes">Oui</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.logs">Journaux de construction</th>
-                <td data-i18n="table.host">Sur l'hôte</td><td class="no" data-i18n="table.no">—</td><td data-i18n="table.browser">Dans le navigateur</td><td data-i18n="table.export">Avec export</td>
+                <td data-i18n="table.host">Sur l'hôte</td><td data-i18n="table.browser">Dans le navigateur</td><td data-i18n="table.export">Avec export</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.audit">Chaîne d'audit vérifiable</th>
-                <td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.review">Liens de revue pour vos clients</th>
-                <td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.airgap">Déploiement isolé, sans Internet</th>
-                <td class="yes" data-i18n="table.yes">Oui</td><td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="yes" data-i18n="table.yes">Oui</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.reports">Rapports de conformité</th>
-                <td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
+                <td class="no" data-i18n="table.no">—</td><td class="no" data-i18n="table.no">—</td><td class="yes" data-i18n="table.yes">Oui</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.support">Support</th>
-                <td data-i18n="table.community">Communauté</td><td data-i18n="table.community">Communauté</td><td data-i18n="table.priority">Prioritaire</td><td data-i18n="table.sla">SLA contractuel</td>
+                <td data-i18n="table.community">Communauté</td><td data-i18n="table.priority">Prioritaire</td><td data-i18n="table.sla">SLA contractuel</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="table.billing">Facturation</th>
-                <td data-i18n="table.none">Aucune</td><td data-i18n="table.none">Aucune</td><td data-i18n="table.pro">20 €/poste/mois</td><td data-i18n="table.ent">À partir de 1 000 €</td>
+                <td data-i18n="table.none">Aucune</td><td data-i18n="table.pro">20 €/poste/mois</td><td data-i18n="table.ent">À partir de 1 000 €</td>
               </tr>
             </tbody>
           </table>
@@ -982,7 +959,7 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=20261114" defer></script>
-  <script src="js/main.js?v=20261114" defer></script>
+  <script src="js/i18n.js?v=20261115" defer></script>
+  <script src="js/main.js?v=20261115" defer></script>
 </body>
 </html>

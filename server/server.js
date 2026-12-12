@@ -95,14 +95,6 @@ const CHECKOUT_RATE_WINDOW_MS = 60_000;
    identifiant de plan, jamais un prix. Le montant est identique dans chaque
    devise proposée (parité euro / dollar de démonstration). */
 const PLANS = {
-  hobby: {
-    id: "hobby",
-    label: "Hobby",
-    amount: 0,
-    interval: "month",
-    purchasable: false,
-    description: "Jusqu'à 3 environnements actifs, TTL de 24 heures.",
-  },
   pro: {
     id: "pro",
     label: "Pro",
