@@ -47,7 +47,7 @@ l'en-tête de chaque page et le choix est mémorisé (`localStorage`, clé
   `Previewd:lang` ; les textes produits par les scripts (bouton « Copier »,
   formulaire, page de retour Stripe) se retraduisent donc en direct.
 - Les prix suivent la langue : euro en français, dollar américain en anglais
-  et en espagnol (`19 €` / `$19`). Le navigateur envoie aussi la devise au
+  et en espagnol (`20 €` / `$20`, par poste). Le navigateur envoie aussi la devise au
   serveur, qui facture le montant correspondant dans Stripe.
 
 **Une limite à connaître** : le dictionnaire est chargé en `fetch`. Ouvert en
@@ -157,7 +157,7 @@ complète. Il manque, volontairement à ce stade :
 - i18n : 375 clés, parité stricte entre `fr`, `en` et `es` (aucune clé manquante
   ni vide) ; toutes les clés `data-i18n` du HTML existent dans les trois
   langues ; bascule vérifiée dans le navigateur, y compris après rechargement
-  (mémoire du choix) et sur les pages de paiement (`19 €` en français, `$19` en
+  (mémoire du choix) et sur les pages de paiement (`20 €` en français, `$20` en
   anglais et en espagnol).
 - Serveur lancé sans clé : `/api/checkout` répond 503 avec un message explicite
   (le paiement est désactivé, jamais simulé).
@@ -180,7 +180,7 @@ bouton reste « WhatsApp » : le numéro n'est présent que dans le lien et dans
 l'étiquette d'accessibilité, jamais affiché en clair.
 
 Les feuilles de style et les scripts sont appelés avec un paramètre de version
-(`css/style.css?v=20261113`) : sans lui, l'hébergeur sert l'ancien fichier
+(`css/style.css?v=20261114`) : sans lui, l'hébergeur sert l'ancien fichier
 pendant plusieurs heures après un déploiement et la page apparaît à moitié
 stylée. À incrémenter à chaque modification de `style.css`, `main.js`,
 `i18n.js` ou `paiement.js`.

@@ -92,7 +92,10 @@
 
       if (nameEl) nameEl.textContent = t(base + "name", "Plan");
       if (priceEl) priceEl.textContent = t(base + "price", "");
-      if (perEl) perEl.textContent = t("plans.per", "/ mois");
+      if (perEl) {
+        var per = t(base + "per", "");
+        perEl.textContent = per || t("plans.per", "/ mois");
+      }
       if (vatEl) {
         vatEl.textContent = PLANS[planKey].free
           ? t(base + "foot", "Aucune carte demandée")

@@ -106,7 +106,7 @@ const PLANS = {
   pro: {
     id: "pro",
     label: "Pro",
-    amount: 1900,
+    amount: 2000,
     interval: "month",
     purchasable: true,
     description:
