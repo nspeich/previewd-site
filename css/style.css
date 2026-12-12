@@ -28,7 +28,7 @@
   --text: #e8ecf1;
   --text-soft: #c3cbd6;
   --muted: #8e99a8;
-  --dim: #606c7c;
+  --dim: #7f8b99;
   --accent: #5eead4;
   --accent-ink: #04201c;
   --accent-soft: rgba(94, 234, 212, 0.1);
@@ -2661,5 +2661,231 @@ html[lang="es"] .pillar-price .unit {
 
   .status-page {
     padding: 132px 0 90px;
+  }
+}
+
+/* 17. Pages légales, 404 et consentement -------------------------------- */
+.legal-page {
+  padding: 132px 0 96px;
+}
+
+.legal-doc {
+  max-width: 780px;
+}
+
+.legal-doc h1 {
+  margin: 0 0 10px;
+}
+
+.legal-meta {
+  margin: 0 0 26px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.legal-lead {
+  font-size: 1.04rem;
+  color: var(--text-soft);
+  max-width: 68ch;
+}
+
+.legal-doc h2 {
+  margin: 38px 0 10px;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+}
+
+.legal-doc p,
+.legal-doc li {
+  color: var(--text-soft);
+  font-size: 0.965rem;
+  line-height: 1.78;
+}
+
+.legal-doc p {
+  margin: 0 0 14px;
+  max-width: 72ch;
+}
+
+.legal-doc ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  display: grid;
+  gap: 9px;
+  max-width: 72ch;
+}
+
+.legal-doc a {
+  color: var(--accent);
+}
+
+/* Un bouton garde ses propres couleurs : le lien turquoise sur fond turquoise
+   rendrait le libellé invisible. */
+.legal-doc a.btn {
+  color: inherit;
+}
+
+.legal-doc a.btn-primary {
+  color: var(--accent-ink);
+}
+
+.legal-center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.legal-back {
+  margin-top: 44px;
+  font-size: 0.88rem;
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 30px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+  font-size: 0.755rem;
+  color: var(--dim);
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent-line);
+}
+
+/* Piège anti-spam : présent dans le DOM, hors de la vue et du clavier. */
+.hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-note.is-error {
+  color: var(--warn);
+}
+
+/* Bandeau de consentement */
+.cookie-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 300;
+  padding: 16px var(--pad) calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #0a0c10;
+  border-top: 1px solid var(--accent-line);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+}
+
+.cookie-text {
+  flex: 1 1 420px;
+}
+
+.cookie-text strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.cookie-text p {
+  margin: 6px 0 0;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 68ch;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cookie-link {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cookie-link:hover,
+.cookie-link:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent-line);
+}
+
+body.has-consent {
+  padding-bottom: 132px;
+}
+
+@media (max-width: 640px) {
+  .legal-page {
+    padding: 110px 0 70px;
+  }
+
+  .cookie-actions {
+    width: 100%;
+  }
+
+  .cookie-actions .btn {
+    flex: 1 1 45%;
+  }
+
+  body.has-consent {
+    padding-bottom: 190px;
+  }
+}
+
+/* Correctif de largeur : les blocs de code ne doivent pas élargir la page
+   sur les petits écrans. La colonne se resserre, le code défile. */
+.deploy-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.deploy-code {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.deploy-copy {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .deploy-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

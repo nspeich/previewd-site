@@ -384,7 +384,13 @@
       "js.waiting": "En attente",
       "js.perMonth": "/ mois",
       "js.serverOffline": "Le paiement a été transmis à Stripe. La vérification locale est indisponible (serveur arrêté) ; le courriel de confirmation de Stripe fait foi.",
-      "js.i18nUnavailable": "Traductions indisponibles ici : les langues sont chargées depuis json/translate.json, ce qui exige de servir le site (npm start dans server/). La page reste en français."
+      "js.i18nUnavailable": "Traductions indisponibles ici : les langues sont chargées depuis json/translate.json, ce qui exige de servir le site (npm start dans server/). La page reste en français.",
+      "footer.privacy": "Confidentialité",
+      "footer.terms": "Conditions générales",
+      "footer.cookies": "Cookies",
+      "contact.noteEmail": "Vérifiez votre adresse de courriel : le format n'est pas valide.",
+      "contact.noteName": "Indiquez votre nom.",
+      "contact.noteOrg": "Indiquez votre organisation."
     },
     "en": {
       "meta.title": "Previewd — One environment per pull request, without ever leaving your network",
@@ -746,7 +752,13 @@
       "js.waiting": "Pending",
       "js.perMonth": "/ month",
       "js.serverOffline": "The payment was passed to Stripe. Local verification is unavailable (server stopped); Stripe's confirmation email is the authoritative record.",
-      "js.i18nUnavailable": "Translations are unavailable here: languages are loaded from json/translate.json, which requires serving the site (npm start in server/). The page stays in French."
+      "js.i18nUnavailable": "Translations are unavailable here: languages are loaded from json/translate.json, which requires serving the site (npm start in server/). The page stays in French.",
+      "footer.privacy": "Privacy",
+      "footer.terms": "Terms",
+      "footer.cookies": "Cookies",
+      "contact.noteEmail": "Check your email address: the format is not valid.",
+      "contact.noteName": "Enter your name.",
+      "contact.noteOrg": "Enter your organisation."
     },
     "es": {
       "meta.title": "Previewd — Un entorno por pull request, sin salir nunca de tu red",
@@ -1108,7 +1120,13 @@
       "js.waiting": "Pendiente",
       "js.perMonth": "/ mes",
       "js.serverOffline": "El pago se ha transmitido a Stripe. La verificación local no está disponible (servidor detenido); el correo de confirmación de Stripe es la prueba válida.",
-      "js.i18nUnavailable": "Traducciones no disponibles aquí: los idiomas se cargan desde json/translate.json, lo que exige servir el sitio (npm start en server/). La página sigue en francés."
+      "js.i18nUnavailable": "Traducciones no disponibles aquí: los idiomas se cargan desde json/translate.json, lo que exige servir el sitio (npm start en server/). La página sigue en francés.",
+      "footer.privacy": "Privacidad",
+      "footer.terms": "Condiciones",
+      "footer.cookies": "Cookies",
+      "contact.noteEmail": "Revise su correo electrónico: el formato no es válido.",
+      "contact.noteName": "Indique su nombre.",
+      "contact.noteOrg": "Indique su organización."
     }
   }
 }

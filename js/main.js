@@ -275,6 +275,29 @@ Aucune dépendance externe, aucun appel réseau.
   var note = document.getElementById("form-note");
 
   if (form) {
+    var openedAt = Date.now();
+
+    function showNote(message, kind) {
+      if (!note) return;
+      note.textContent = message;
+      note.classList.remove("is-sent", "is-error");
+      if (kind) note.classList.add(kind);
+    }
+
+    function invalid(id) {
+      var field = document.getElementById(id);
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.focus();
+      }
+    }
+
+    form.addEventListener("input", function (event) {
+      if (event.target && event.target.removeAttribute) {
+        event.target.removeAttribute("aria-invalid");
+      }
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -282,6 +305,41 @@ Aucune dépendance externe, aucun appel réseau.
       var email = (document.getElementById("email") || {}).value || "";
       var org = (document.getElementById("org") || {}).value || "";
       var contexte = (document.getElementById("contexte") || {}).value || "";
+
+      /* Piège anti-spam : champ caché vide pour un humain, et délai minimal
+         de saisie. Un robot qui remplit tout est ignoré sans message. */
+      var trap = document.getElementById("site-web");
+      if ((trap && trap.value.trim() !== "") || Date.now() - openedAt < 1500) {
+        showNote(
+          t(
+            "contact.noteSent",
+            "Votre logiciel de messagerie est ouvert avec la demande pré-remplie. Rien n'a été transmis à un serveur."
+          ),
+          "is-sent"
+        );
+        return;
+      }
+
+      /* Validation : champs requis et format du courriel. */
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+      if (!nom.trim()) {
+        showNote(t("contact.noteName", "Indiquez votre nom."), "is-error");
+        invalid("nom");
+        return;
+      }
+      if (!emailOk) {
+        showNote(
+          t("contact.noteEmail", "Vérifiez votre adresse de courriel : le format n'est pas valide."),
+          "is-error"
+        );
+        invalid("email");
+        return;
+      }
+      if (!org.trim()) {
+        showNote(t("contact.noteOrg", "Indiquez votre organisation."), "is-error");
+        invalid("org");
+        return;
+      }
 
       var sujet =
         t("js.mailSubject", "Demande d'évaluation Previewd") +

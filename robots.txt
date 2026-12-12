@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Pages de paiement et de retour Stripe : hors index, hors plan du site.
+Disallow: /pages/paiement.html
+Disallow: /pages/succes.html
+Disallow: /pages/annulation.html
+
+Sitemap: https://previewd.dev/sitemap.xml

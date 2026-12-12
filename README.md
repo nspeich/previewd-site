@@ -10,15 +10,26 @@ Previewd_site/
 ├── index.html            page de vente (hero avec bandeau tarifaire, onglets
 │                         problème / fonctionnement / preuves / pour qui,
 │                         déploiement, tarifs mis en avant, FAQ)
+├── 404.html              page d'erreur servie par GitHub Pages pour toute
+│                         adresse inconnue (chemins absolus)
+├── robots.txt            indexation ouverte, pages de paiement exclues
+├── sitemap.xml           plan du site (accueil + pages légales)
+├── assets/
+│   ├── favicon.svg       icône du site (marque Previewd)
+│   └── og-previewd.jpg   image d'aperçu réseaux sociaux (1200 × 630, 80 Ko)
 ├── pages/
 │   ├── paiement.html     récapitulatif d'abonnement + ouverture de Stripe Checkout
 │   ├── succes.html       retour après paiement, avec vérification de la session
-│   └── annulation.html   retour après abandon
+│   ├── annulation.html   retour après abandon
+│   ├── confidentialite.html  politique de confidentialité (RGPD)
+│   └── conditions.html       conditions générales de vente et d'utilisation
 ├── css/
 │   └── style.css         feuille de style unique (thème sombre, responsive)
 ├── js/
 │   ├── i18n.js           moteur de traduction (dictionnaire, sélecteur, mémoire)
 │   ├── main.js           navigation, apparitions, onglets, FAQ, formulaire
+│   ├── consent.js        bandeau de consentement + chargement conditionnel
+│   │                     de la mesure d'audience
 │   └── paiement.js       sélection du plan, appel serveur, vérification au retour
 ├── json/
 │   └── translate.json    dictionnaire fr / en / es (source unique des textes)
@@ -29,8 +40,9 @@ Previewd_site/
     └── .gitignore        protège .env et data/
 ```
 
-Aucune ressource externe n'est chargée : ni police, ni CDN, ni script tiers. Seul
-le paiement a besoin du serveur, donc d'un accès à Stripe.
+Aucune ressource externe n'est chargée par défaut : ni police, ni CDN, ni script
+tiers. Seuls le paiement a besoin du serveur, donc d'un accès à Stripe, et la
+mesure d'audience facultative (voir plus bas).
 
 ## Langues (i18n)
 
@@ -139,6 +151,71 @@ complète. Il manque, volontairement à ce stade :
 - **la haute disponibilité** : un seul processus, une limitation de débit en
   mémoire, pas de file d'attente.
 
+## Conformité, référencement et mesure d'audience
+
+### Pages légales et consentement
+
+- `pages/confidentialite.html` : données traitées, finalités, durées, cookies,
+  droits, hébergement. `pages/conditions.html` : offres, commande, paiement,
+  rétractation, garanties, responsabilité, droit applicable. Les deux sont liées
+  depuis le pied de page de chaque page. Version française de référence.
+- `js/consent.js` affiche un bandeau à la première visite, enregistre le choix
+  dans `localStorage` (clé `Previewd.consent`) et ne charge la mesure d'audience
+  qu'après un accord. Le lien « Cookies » du pied de page rouvre le bandeau.
+- Le formulaire n'envoie rien à un serveur : il compose un courriel. La
+  validation vérifie le nom, le format du courriel et l'organisation, puis marque
+  le champ fautif avec `aria-invalid`. Un champ caché (`#site-web`) et un délai
+  minimal de saisie bloquent les robots : le message de succès s'affiche, aucun
+  courriel n'est composé.
+
+### Mesure d'audience (facultative)
+
+Aucun outil n'est actif par défaut. Pour en activer un, renseigner l'adresse du
+script dans la balise de chaque page :
+
+```html
+<meta name="previewd-analytics" content="https://exemple.tld/count.js">
+```
+
+`consent.js` n'injecte ce script qu'après un accord explicite. Choisir un outil
+sans cookie (GoatCounter, Plausible en mode sans cookie, Matomo sans cookie) pour
+que la politique de confidentialité reste exacte.
+
+### HTTPS
+
+Le site est servi par GitHub Pages. Cocher **Settings → Pages → Enforce HTTPS**
+une fois le certificat émis : toute requête `http://` est alors redirigée. Les
+pages portent en plus une `Content-Security-Policy` avec
+`upgrade-insecure-requests`, des URL `canonical` en `https://` et des URL
+absolues pour l'image d'aperçu.
+
+### Référencement et partage
+
+- Titre, description, `og:*` et `twitter:card` sur l'accueil ; titres et
+descriptions propres aux pages légales.
+- `assets/og-previewd.jpg` (1200 × 630) pour les aperçus sociaux, `assets/favicon.svg`
+  comme icône.
+- `sitemap.xml` et `robots.txt` déclarent les pages publiques ; les pages de
+  paiement et de retour Stripe restent en `noindex` et hors du plan.
+- `404.html` est servi par GitHub Pages pour les adresses inconnues, avec des
+  liens absolus pour fonctionner à n'importe quelle profondeur.
+
+### Lisibilité et mobile
+
+- Contraste vérifié dans le navigateur sur le texte de la page d'accueil :
+  aucun élément sous le seuil WCAG AA (4,5:1 pour le texte courant, 3:1 pour le
+  grand texte). La couleur `--dim` a été éclaircie pour cette raison.
+- Aucune image matricielle dans les pages : le graphisme est en SVG et en CSS,
+  donc net à toute densité et sans texte alternatif manquant.
+- Largeur vérifiée à 390 px : aucun débordement horizontal ; les blocs de code
+  défilent dans leur colonne.
+
+### À compléter avant publication
+
+- Identité de l'éditeur (raison sociale, adresse, numéro d'immatriculation) dans
+  les deux pages légales, et identité de l'hébergeur dans la politique.
+- Compte de mesure d'audience, si cette fonction est souhaitée.
+
 ## Mise en production — minimum vital
 
 - Servir le site derrière un reverse proxy TLS (Caddy, nginx, Traefik).
@@ -154,7 +231,7 @@ complète. Il manque, volontairement à ce stade :
 ## Vérifications faites
 
 - Pages HTML : balises équilibrées, aucune ressource externe.
-- i18n : 375 clés, parité stricte entre `fr`, `en` et `es` (aucune clé manquante
+- i18n : 366 clés, parité stricte entre `fr`, `en` et `es` (aucune clé manquante
   ni vide) ; toutes les clés `data-i18n` du HTML existent dans les trois
   langues ; bascule vérifiée dans le navigateur, y compris après rechargement
   (mémoire du choix) et sur les pages de paiement (`20 €` en français, `$20` en

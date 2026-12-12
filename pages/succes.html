@@ -6,7 +6,8 @@
   <title data-i18n="success.title">Abonnement confirmé — Previewd</title>
   <meta name="theme-color" content="#07080a">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="../css/style.css?v=20261115">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=20261121">
 </head>
 <body>
   <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
@@ -58,9 +59,9 @@
           <a class="btn btn-ghost" href="../index.html" data-i18n="success.home">Retour à l'accueil</a>
         </div>
 
-        <p class="legal" style="margin-left:auto;margin-right:auto;text-align:center" data-i18n="success.help">
+        <p class="legal legal-center" data-i18n="success.help">
           Une question sur cette commande ? Écrivez à
-          <a href="mailto:previewd@previewd.dev" style="color:var(--accent)">previewd@previewd.dev</a>
+          <a href="mailto:previewd@previewd.dev">previewd@previewd.dev</a>
           en précisant l'identifiant de session affiché par Stripe.
         </p>
       </div>
@@ -70,12 +71,17 @@
   <footer class="site-footer">
     <div class="wrap footer-bottom">
       <p>© <span id="year">2026</span> Previewd. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
-      <p class="footer-mono" data-i18n="pay.monoSuccess">Paiement traité par Stripe</p>
+      <p class="footer-links">
+        <a href="confidentialite.html" data-i18n="footer.privacy">Confidentialité</a>
+        <a href="conditions.html" data-i18n="footer.terms">Conditions générales</a>
+        <a href="mailto:previewd@previewd.dev">Contact</a>
+      </p>
     </div>
   </footer>
 
-  <script src="../js/i18n.js?v=20261115" defer></script>
-  <script src="../js/main.js?v=20261115" defer></script>
-  <script src="../js/paiement.js?v=20261115" defer></script>
+  <script src="../js/i18n.js?v=20261121" defer></script>
+  <script src="../js/main.js?v=20261121" defer></script>
+  <script src="../js/paiement.js?v=20261121" defer></script>
+  <script src="../js/consent.js?v=20261121" defer></script>
 </body>
 </html>

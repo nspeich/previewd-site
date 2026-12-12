@@ -6,10 +6,26 @@
   <title data-i18n="meta.title">Previewd — Un environnement isolé par demande de fusion, sur votre infrastructure</title>
   <meta name="description" content="Previewd construit, isole et supprime un environnement de prévisualisation pour chaque demande de fusion, exclusivement sur votre infrastructure. Aucun service cloud, aucun flux sortant, aucun secret écrit sur disque." data-i18n-content="meta.description">
   <meta name="theme-color" content="#07080a">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://previewd.dev/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/og-previewd.jpg">
+  <meta property="og:site_name" content="Previewd">
+  <meta property="og:url" content="https://previewd.dev/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://previewd.dev/assets/og-previewd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Previewd — environnements de prévisualisation isolés, sur votre infrastructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Previewd — La prévisualisation qui demeure dans votre infrastructure" data-i18n-content="meta.ogTitle">
+  <meta name="twitter:description" content="Un binaire statique, un hôte Linux, Docker et Traefik. Chaque demande de fusion dispose de son adresse, de son réseau isolé et d'une piste d'audit vérifiable." data-i18n-content="meta.ogDescription">
+  <meta name="twitter:image" content="https://previewd.dev/assets/og-previewd.jpg">
+  <meta name="previewd-analytics" content="">
   <meta property="og:title" content="Previewd — La prévisualisation qui demeure dans votre infrastructure" data-i18n-content="meta.ogTitle">
   <meta property="og:description" content="Un binaire statique, un hôte Linux, Docker et Traefik. Chaque demande de fusion dispose de son adresse, de son réseau isolé et d'une piste d'audit vérifiable." data-i18n-content="meta.ogDescription">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="css/style.css?v=20261115">
+  <link rel="stylesheet" href="css/style.css?v=20261121">
 </head>
 <body>
   <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
@@ -677,7 +693,7 @@
                 <li data-i18n="plans.pro.f4">Journaux de construction accessibles depuis le navigateur</li>
                 <li data-i18n="plans.pro.f5">TTL de 7 jours, reconstruit à chaque poussée</li>
               </ul>
-              <a class="btn btn-primary btn-block" href="pages/paiement.html?plan=pro" data-i18n="plans.pro.cta">Choisir Pro</a>
+              <a class="btn btn-ghost btn-block" href="pages/paiement.html?plan=pro" data-i18n="plans.pro.cta">Choisir Pro</a>
               <p class="pillar-foot" data-i18n="plans.pro.foot">Paiement par carte · résiliable en un clic</p>
             </div>
 
@@ -885,7 +901,11 @@
           </ul>
         </div>
 
-        <form class="contact-card reveal" id="contact-form" action="mailto:previewd@previewd.dev" method="post" enctype="text/plain">
+        <form class="contact-card reveal" id="contact-form" action="mailto:previewd@previewd.dev" method="post" enctype="text/plain" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="site-web">Ne pas remplir ce champ</label>
+            <input id="site-web" name="site-web" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="field">
             <label for="nom" data-i18n="contact.name">Nom</label>
             <input id="nom" name="nom" type="text" autocomplete="name" required>
@@ -944,6 +964,9 @@
         <a href="#faq" data-i18n="footer.faq">Questions fréquentes</a>
         <a href="#contact" data-i18n="footer.evaluate">Demander une évaluation</a>
         <a href="#preuves" data-i18n="footer.threatModel">Modèle de menace</a>
+        <a href="pages/confidentialite.html" data-i18n="footer.privacy">Confidentialité</a>
+        <a href="pages/conditions.html" data-i18n="footer.terms">Conditions générales</a>
+        <a href="#" data-consent-open data-i18n="footer.cookies">Cookies</a>
       </nav>
 
       <div class="footer-col">
@@ -959,7 +982,8 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=20261115" defer></script>
-  <script src="js/main.js?v=20261115" defer></script>
+  <script src="js/i18n.js?v=20261121" defer></script>
+  <script src="js/main.js?v=20261121" defer></script>
+  <script src="js/consent.js?v=20261121" defer></script>
 </body>
 </html>
