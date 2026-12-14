@@ -252,10 +252,7 @@ descriptions propres aux pages légales.
 
 Le formulaire de la page de vente compose un courriel destiné à
 `previewd@previewd.dev` (aucun serveur n'est sollicité : le message s'ouvre dans
-le logiciel de messagerie du visiteur). Un bouton WhatsApp ouvre la conversation
-avec le `+33 6 65 11 03 38` (`https://wa.me/33665110338`). Le libellé du
-bouton reste « WhatsApp » : le numéro n'est présent que dans le lien et dans
-l'étiquette d'accessibilité, jamais affiché en clair.
+le logiciel de messagerie du visiteur).
 
 Les feuilles de style et les scripts sont appelés avec un paramètre de version
 (`css/style.css?v=20261115`) : sans lui, l'hébergeur sert l'ancien fichier
