@@ -1,4 +1,6 @@
-/* interactions du site Aucune dépendance externe, aucun appel réseau.
+/* 
+ interactions du site
+Aucune dépendance externe, aucun appel réseau.
 */
 
 (function () {
