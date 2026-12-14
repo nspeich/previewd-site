@@ -1,11 +1,11 @@
-/* 
+/*
    Previewd — paiement
    Deux responsabilités :
-     1. afficher la bonne offre et ouvrir une session Stripe Checkout ;
-     2. au retour de Stripe, re-vérifier la session côté serveur avant de
+1. afficher la bonne offre et ouvrir une session Stripe Checkout ;
+2. au retour de Stripe, re-vérifier la session côté serveur avant de
         prétendre que le paiement a réussi.
    Aucune clé n'est présente ici : la clé secrète reste sur le serveur.
-   
+
    Les libellés viennent de json/translate.json via i18n.js. Si le dictionnaire
    n'a pas pu être chargé, les valeurs françaises passées en second argument
    servent de repli.
@@ -14,14 +14,14 @@
 (function () {
   "use strict";
 
+  var WORKER_URL = "https://stripe-saas-api.orange-brook-eb0f.workers.dev";
   var INTL_LOCALES = { fr: "fr-FR", en: "en-US", es: "es-ES" };
 
   /* La devise suit la langue : euro en français, dollar américain en anglais
-     et en espagnol. C'est la même règle que le catalogue du serveur. */
+     et en espagnol. */
   var CURRENCY_BY_LANG = { fr: "EUR", en: "USD", es: "USD" };
 
   /* --- Offres : seuls les faits commerciaux vivent ici.  */
-  /* Les montants qui font foi sont définis côté serveur (server/server.js). */
   var PLANS = {
     pro: { free: false },
   };
@@ -70,13 +70,18 @@
     }
   }
 
-/* Page de paiement */
+  function resetPayButton(payButton, renderPlan, setBusy) {
+    setBusy(false);
+    if (payButton) payButton.disabled = false;
+    if (renderPlan) renderPlan();
+  }
+
+  /* Page de paiement */
   var payButton = document.getElementById("pay-btn");
 
   if (payButton) {
     var requested = (param("plan") || "pro").toLowerCase();
     var planKey = PLANS[requested] ? requested : "pro";
-    var freePlan = PLANS[planKey].free;
     var busy = false;
 
     var nameEl = document.getElementById("plan-name");
@@ -124,11 +129,8 @@
           errorEl,
           t(
             "js.fileProtocol",
-            "Cette page doit être servie par le petit serveur du site. Lancez « npm start » " +
-              "dans le dossier server, puis ouvrez http://localhost:8787/pages/paiement.html?plan=" +
-              planKey +
-              "."
-          ).replace("{plan}", planKey)
+            "Cette page doit être servie par un serveur web (pas en file://)."
+          )
         );
         return;
       }
@@ -138,7 +140,7 @@
       payButton.textContent = t("js.opening", "Ouverture du paiement…");
       if (errorEl) errorEl.hidden = true;
 
-      fetch("/api/checkout", {
+      fetch(WORKER_URL + "/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan: planKey, currency: currency().toLowerCase() }),
@@ -154,41 +156,32 @@
             return;
           }
 
-          var message;
-          if (result.status === 503) {
-            message = t(
-              "js.stripeMissing",
-              "Stripe n'est pas encore configuré sur ce serveur : renseignez STRIPE_SECRET_KEY " +
-                "dans server/.env (clé de test fournie par Stripe), puis redémarrez le serveur."
-            );
-          } else if (lang() === "fr" && result.data && result.data.message) {
-            // Le serveur répond en français : on ne l'affiche que dans cette langue.
-            message = result.data.message;
-          } else {
-            message = t("js.checkoutFailed", "Le paiement n'a pas pu être ouvert.");
-          }
+          var serverError =
+            result.data && (result.data.error || (lang() === "fr" && result.data.message));
+          var message =
+            serverError || t("js.checkoutFailed", "Le paiement n'a pas pu être ouvert.");
 
           showError(errorEl, message);
-          busy = false;
-          payButton.disabled = false;
-          renderPlan();
+          resetPayButton(payButton, renderPlan, function (v) {
+            busy = v;
+          });
         })
         .catch(function () {
           showError(
             errorEl,
             t(
               "js.serverUnreachable",
-              "Impossible de joindre le serveur de paiement. Vérifiez qu'il est démarré, puis réessayez."
+              "Impossible de joindre le service de paiement. Réessayez dans un instant."
             )
           );
-          busy = false;
-          payButton.disabled = false;
-          renderPlan();
+          resetPayButton(payButton, renderPlan, function (v) {
+            busy = v;
+          });
         });
     });
   }
 
-/* Page de retour : on ne se contente pas de « merci », on vérifie */
+  /* Page de retour : on ne se contente pas de « merci », on vérifie */
   var statusCard = document.getElementById("status-card");
 
   if (statusCard) {
@@ -220,8 +213,8 @@
         if (textEl) {
           textEl.textContent = t(
             "js.serverOffline",
-            "Le paiement a été transmis à Stripe. La vérification locale est indisponible " +
-              "(serveur arrêté) ; le courriel de confirmation de Stripe fait foi."
+            "Le paiement a été transmis à Stripe. La vérification est momentanément indisponible ; " +
+              "le courriel de confirmation de Stripe fait foi."
           );
         }
         return;
@@ -229,7 +222,11 @@
 
       if (!apiSession) return;
 
-      if (titleEl) titleEl.textContent = paid ? t("js.paidTitle", "C'est parti.") : t("js.pendingTitle", "Paiement en cours de confirmation.");
+      if (titleEl) {
+        titleEl.textContent = paid
+          ? t("js.paidTitle", "C'est parti.")
+          : t("js.pendingTitle", "Paiement en cours de confirmation.");
+      }
       if (textEl) {
         textEl.textContent = paid
           ? t(
@@ -247,7 +244,9 @@
       var knownPlan = apiSession.plan && PLANS[apiSession.plan];
       setText(
         "status-plan",
-        knownPlan ? t("plans." + apiSession.plan + ".name") : apiSession.plan_label || apiSession.plan || "—"
+        knownPlan
+          ? t("plans." + apiSession.plan + ".name")
+          : apiSession.plan_label || apiSession.plan || "—"
       );
 
       if (typeof apiSession.amount === "number") {
@@ -274,7 +273,7 @@
     if (!sessionId) {
       renderStatus();
     } else {
-      fetch("/api/session?id=" + encodeURIComponent(sessionId))
+      fetch(WORKER_URL + "/session?id=" + encodeURIComponent(sessionId))
         .then(function (response) {
           return response.json().then(function (data) {
             return { ok: response.ok, data: data };
