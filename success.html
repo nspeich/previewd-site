@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merci pour ton abonnement</title>
+  <link rel="stylesheet" href="css/billing.css">
+</head>
+<body>
+  <main class="billing-card">
+    <h1 id="title">Vérification du paiement…</h1>
+    <p id="msg">Un instant, on confirme ton paiement avec Stripe.</p>
+    <div id="actions" hidden>
+      <a class="btn" id="download" href="#">Télécharger le produit</a>
+      <button class="btn secondary" id="portal">Gérer mon abonnement</button>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    const API = window.APP_CONFIG.API_URL;
+    const sid = new URLSearchParams(location.search).get("session_id");
+    const $ = (id) => document.getElementById(id);
+
+    (async () => {
+      if (!sid) { $("title").textContent = "Session introuvable"; $("msg").textContent = "Aucun paiement à vérifier."; return; }
+      try {
+        const res = await fetch(`${API}/download-link?session_id=${encodeURIComponent(sid)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        $("title").textContent = "Paiement confirmé 🎉";
+        $("msg").textContent = data.email
+          ? `Un email de confirmation vient d'être envoyé à ${data.email}. Ton reçu et ta facture arrivent séparément de la part de Stripe.`
+          : "Ton abonnement est actif.";
+        $("download").href = data.url;
+        $("actions").hidden = false;
+      } catch (e) {
+        $("title").textContent = "Paiement en cours de confirmation";
+        $("msg").textContent = "Si tu as été débité, tu recevras un email sous quelques minutes. Sinon, contacte le support.";
+      }
+    })();
+
+    $("portal").addEventListener("click", async () => {
+      const res = await fetch(`${API}/create-portal-session`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: sid }),
+      });
+      const data = await res.json();
+      if (data.url) location.href = data.url;
+    });
+  </script>
+</body>
+</html>

@@ -46,9 +46,10 @@ mesure d'audience facultative (voir plus bas).
 
 ## Langues (i18n)
 
-Le site existe en **français, anglais et espagnol**. Le sélecteur se trouve dans
-l'en-tête de chaque page et le choix est mémorisé (`localStorage`, clé
-`Previewd.lang`) ; il survit d'une page à l'autre et d'une visite à l'autre.
+Le site existe en **français, anglais et espagnol**. L'**anglais est la langue par
+defaut** : la page s'ouvre en anglais pour une première visite. Le sélecteur se
+trouve dans l'en-tête de chaque page et le choix est mémorisé (`localStorage`,
+clé `Previewd.lang`) ; il survit d'une page à l'autre et d'une visite à l'autre.
 
 - Les textes vivent dans [`json/translate.json`](json/translate.json), sous trois
   objets de clés identiques (`fr`, `en`, `es`). C'est la source unique.
