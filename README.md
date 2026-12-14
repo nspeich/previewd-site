@@ -25,7 +25,7 @@ HTML, CSS et JavaScript, sans framework et sans ressource externe.
 ## Langues
 
 Le site existe en français, en anglais et en espagnol. L'anglais s'affiche par
-défaut ; le choix du visiteur est mémorisé pour les visites suivantes.
+défaut.
 
 ## Lancer le site
 
